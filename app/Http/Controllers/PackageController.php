@@ -8,6 +8,8 @@ use App\Models\ShippingMethod;
 use App\Services\PackageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
+use App\Notifications\PackageStatusUpdated;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
 use Endroid\QrCode\Writer\SvgWriter;
@@ -57,6 +59,9 @@ class PackageController extends Controller
 
         $validated['sender_id'] = Auth::id();
         $package = $this->packageService->createPackage($validated);
+        
+        Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
+
         return redirect()->route('packages.show', $package->id)->with('success', 'Package registered successfully! You can now print the QR code.');
     }
 

@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Services\PackageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
+use App\Notifications\PackageStatusUpdated;
 
 class CourierController extends Controller
 {
@@ -136,6 +138,9 @@ class CourierController extends Controller
             'notes' => $note,
             'created_at' => now(),
         ]);
+
+        // Send notification
+        Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
 
         return back()->with('success', 'Levering succesvol bijgewerkt.');
     }

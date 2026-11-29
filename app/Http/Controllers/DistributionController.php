@@ -7,6 +7,8 @@ use App\Models\Package;
 use App\Services\PackageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
+use App\Notifications\PackageStatusUpdated;
 
 class DistributionController extends Controller
 {
@@ -28,9 +30,7 @@ class DistributionController extends Controller
         }
 
         // Show packages that are currently in the DC workflow
-        $packages = Package::whereIn('current_status', ['Registered', 'At Distribution Center', 'Sorting', 'In distributiecentrum'])
-            ->orderBy('created_at', 'desc')
-            ->get();
+        $packages = Package::whereIn('current_status', ['Registered', 'At Distribution Center', 'Sorting', 'In distributiecentrum'])            ->orderBy('created_at', 'desc')            ->get();
 
         return view('distribution.index', compact('packages'));
     }
@@ -64,6 +64,9 @@ class DistributionController extends Controller
             'user_id' => Auth::id(),
             'created_at' => now(),
         ]);
+
+        // Send notification
+        Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
 
         return response()->json([
             'success' => true,
@@ -115,6 +118,9 @@ class DistributionController extends Controller
             'user_id' => Auth::id(),
             'created_at' => now(),
         ]);
+
+        // Send notification
+        Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
 
         return response()->json([
             'success' => true,

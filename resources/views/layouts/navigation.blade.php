@@ -14,9 +14,15 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('packages.index')" :active="request()->routeIs('packages.*')">
-                        {{ __('Pakketten') }}
-                    </x-nav-link>
+                    @if(Auth::user()->hasRole('Admin'))
+                        <x-nav-link :href="route('packages.index')" :active="request()->routeIs('packages.*')">
+                            {{ __('Pakketten') }}
+                        </x-nav-link>
+                    @else
+                        <x-nav-link :href="route('packages.index')" :active="request()->routeIs('packages.*')">
+                            {{ __('Mijn Pakketten') }}
+                        </x-nav-link>
+                    @endif
                     @if(Auth::user()->hasAnyRole(['Koerier', 'Admin']))
                         <x-nav-link :href="route('courier.index')" :active="request()->routeIs('courier.*')">
                             {{ __('Koerier') }}
@@ -31,6 +37,27 @@
                         <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                             {{ __('Admin paneel') }}
                         </x-nav-link>
+
+                        <div class="relative" x-data="{ open: false }" @click="open = !open" @click.outside="open = false">
+                            <button class="inline-flex items-center px-3 py-2 border border-autumn-orange text-sm font-medium text-autumn-orange hover:text-white hover:bg-autumn-orange transition duration-150 rounded-none">
+                                🎭 Rol: {{ session('impersonated_role') ?? 'Admin' }}
+                            </button>
+                            <div x-show="open" class="absolute right-0 z-50 mt-2 w-48 rounded-none shadow-lg bg-autumn-surface ring-1 ring-black ring-opacity-5">
+                                <div class="py-1">
+                                    <form action="{{ route('admin.switch_role') }}" method="POST" class="block w-full">
+                                        @csrf
+                                        <button type="submit" name="role" value="Admin" class="block w-full text-left px-4 py-2 text-sm text-autumn-cream hover:bg-autumn-brown hover:text-white">Admin</button>
+                                        <button type="submit" name="role" value="Koerier" class="block w-full text-left px-4 py-2 text-sm text-autumn-cream hover:bg-autumn-brown hover:text-white">Koerier</button>
+                                        <button type="submit" name="role" value="Distributiemedewerker" class="block w-full text-left px-4 py-2 text-sm text-autumn-cream hover:bg-autumn-brown hover:text-white">Distributie</button>
+                                    </form>
+                                    <hr class="border-autumn-brown/20 my-1">
+                                    <form action="{{ route('admin.stop_impersonation') }}" method="POST" class="block w-full">
+                                        @csrf
+                                        <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-900/20 transition">Stop Impersonatie</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     @endif
                 </div>
             </div>

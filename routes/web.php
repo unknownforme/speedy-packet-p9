@@ -56,6 +56,8 @@ Route::middleware('auth')->group(function () {
 
     // Admin Dashboard
     Route::get('/admin/dashboard', [App\Http\Controllers\AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/users', [App\Http\Controllers\AdminDashboardController::class, 'users'])->name('admin.users');
+    Route::get('/admin/users', [App\Http\Controllers\AdminDashboardController::class, 'users'])->name('admin.users');
 });
 
 require __DIR__.'/auth.php';

@@ -48,4 +48,28 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Override Spatie's hasRole to support session-based impersonation.
+     */
+    public function hasRole($role, $guard = null)
+    {
+        if (session()->has('impersonated_role')) {
+            return session('impersonated_role') === $role;
+        }
+        return parent::hasRole($role, $guard);
+    }
+
+    /**
+     * Override Spatie's hasAnyRole to support session-based impersonation.
+     */
+    public function hasAnyRole($roles, $guard = null)
+    {
+        if (session()->has('impersonated_role')) {
+            $impersonated = session('impersonated_role');
+            $rolesArray = is_array($roles) ? $roles : [$roles];
+            return in_array($impersonated, $rolesArray);
+        }
+        return parent::hasAnyRole($roles, $guard);
+    }
 }
