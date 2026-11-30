@@ -54,8 +54,8 @@
                     @auth
                         <a href="{{ url('/dashboard') }}" class="bg-autumn-orange text-white px-6 py-2 rounded-none font-semibold hover:bg-autumn-brown transition duration-300 shadow-md">Dashboard</a>
                     @else
-                        <a href="{{ route('login') }}" class="border-2 border-autumn-orange text-autumn-orange px-6 py-2 rounded-none font-semibold hover:bg-autumn-orange hover:text-white transition duration-300 shadow-md">Inloggen</a>
-                        <a href="{{ route('register') }}" class="bg-autumn-orange text-white px-6 py-2 rounded-none font-semibold hover:bg-autumn-brown transition duration-300 shadow-md">Aan de slag</a>
+                        <a href="{{ route('login') }}" class="bg-autumn-orange text-white px-6 py-2 rounded-none font-semibold hover:bg-autumn-brown transition duration-300 shadow-md">Inloggen</a>
+                        <a href="{{ route('register') }}" class="bg-autumn-orange text-white px-6 py-2 rounded-none font-semibold hover:bg-autumn-brown transition duration-300 shadow-md">Regristreren</a>
                     @endauth
                 @endif
             </div>

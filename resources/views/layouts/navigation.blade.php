@@ -37,7 +37,9 @@
                         <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                             {{ __('Admin paneel') }}
                         </x-nav-link>
+                    @endif
 
+                    @if(Auth::user()->hasRole('Admin') || Auth::user()->hasRole('can_be_admin'))
                         <div class="relative" x-data="{ open: false }" @click="open = !open" @click.outside="open = false">
                             <button class="inline-flex items-center px-3 py-2 border border-autumn-orange text-sm font-medium text-autumn-orange hover:text-white hover:bg-autumn-orange transition duration-150 rounded-none">
                                 🎭 Rol: {{ session('impersonated_role') ?? 'Admin' }}
@@ -61,7 +63,6 @@
                     @endif
                 </div>
             </div>
-
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
@@ -86,14 +87,13 @@
                             @csrf
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
-                                                this.closest('form').submit();">
+                                        this.closest('form').submit();">
                                 {{ __('uitloggen') }}
                             </x-dropdown-link>
                         </form>
                     </x-slot>
                 </x-dropdown>
             </div>
-
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
                 <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-none text-autumn-cream hover:text-autumn-orange hover:bg-autumn-surface focus:outline-none transition duration-150 ease-in-out">
@@ -127,18 +127,39 @@
             @endif
             @if(Auth::user()->hasRole('Admin'))
                 <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
-                    {{ __('Admin Paneel') }}
+                    {{ __('Admin paneel') }}
                 </x-responsive-nav-link>
             @endif
-        </div>
 
+            @if(Auth::user()->hasRole('Admin') || Auth::user()->hasRole('can_be_admin'))
+                <div class="relative" x-data="{ open: false }" @click="open = !open" @click.outside="open = false">
+                    <button class="inline-flex items-center px-3 py-2 border border-autumn-orange text-sm font-medium text-autumn-orange hover:text-white hover:bg-autumn-orange transition duration-150 rounded-none">
+                        🎭 Rol: {{ session('impersonated_role') ?? 'Admin' }}
+                    </button>
+                    <div x-show="open" class="absolute right-0 z-50 mt-2 w-48 rounded-none shadow-lg bg-autumn-surface ring-1 ring-black ring-opacity-5">
+                        <div class="py-1">
+                            <form action="{{ route('admin.switch_role') }}" method="POST" class="block w-full">
+                                @csrf
+                                <button type="submit" name="role" value="Admin" class="block w-full text-left px-4 py-2 text-sm text-autumn-cream hover:bg-autumn-brown hover:text-white">Admin</button>
+                                <button type="submit" name="role" value="Koerier" class="block w-full text-left px-4 py-2 text-sm text-autumn-cream hover:bg-autumn-brown hover:text-white">Koerier</button>
+                                <button type="submit" name="role" value="Distributiemedewerker" class="block w-full text-left px-4 py-2 text-sm text-autumn-cream hover:bg-autumn-brown hover:text-white">Distributie</button>
+                            </form>
+                            <hr class="border-autumn-brown/20 my-1">
+                            <form action="{{ route('admin.stop_impersonation') }}" method="POST" class="block w-full">
+                                @csrf
+                                <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-900/20 transition">Stop Impersonatie</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-autumn-brown/20">
             <div class="px-4">
                 <div class="font-medium text-base text-autumn-cream">{{ Auth::user()->name }}</div>
                 <div class="font-medium text-sm text-autumn-cream/60">{{ Auth::user()->email }}</div>
             </div>
-
             <div class="mt-3 space-y-1">
                 <x-responsive-nav-link :href="route('profile.edit')">
                     {{ __('profiel') }}

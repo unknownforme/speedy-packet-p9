@@ -3,7 +3,7 @@
     <script src="https://unpkg.com/html5-qrcode" shall_use="true"></script>
 
     <div class="py-6 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-lg mx-auto space-y-4">
+        <div class="max-w-lg sm:max-w-4xl lg:max-w-6xl mx-auto space-y-4">
             <div class="flex justify-between items-center mb-6">
                 <h1 class="text-2xl font-bold text-autumn-cream">Mijn Leveringen</h1>
                 <div class="flex gap-2">
@@ -142,8 +142,6 @@
             if (emptyMsg) emptyMsg.remove();
 
             const item = document.createElement('a');
-            item.href = `/courier/packages/${pkg.id}`; // Assuming URL structure
-            // Wait, the route is /courier/{package}. So /courier/123
             item.href = `/courier/${pkg.id}`;
             item.className = "block bg-autumn-surface border border-autumn-orange p-5 rounded-none hover:border-autumn-orange transition duration-200 group";
             item.setAttribute('data-id', pkg.id);

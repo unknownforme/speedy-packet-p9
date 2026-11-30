@@ -23,17 +23,30 @@ class PackageController extends Controller
         $this->packageService = $packageService;
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
-        if ($user->hasRole('Admin')) {
-            $packages = Package::orderBy('created_at', 'desc')->get();
-        } else {
-            $packages = Package::where('receiver_id', $user->id)
-                ->orWhere('company_id', $user->company_id ?? 0)
-                ->orderBy('created_at', 'desc')
-                ->get();
+        $query = Package::query();
+
+        // 1. Access Control
+        if (!$user->hasRole('Admin')) {
+            $query->where(function($q) use ($user) {
+                $q->where('receiver_id', $user->id)
+                  ->orWhere('company_id', $user->company_id ?? 0);
+            });
         }
+
+        // 2. Filters
+        if ($request->filled('status')) {
+            $query->where('current_status', $request->status);
+        }
+
+        if ($request->filled('province')) {
+            $query->where('destination_province', 'like', '%' . $request->province . '%');
+        }
+
+        $packages = $query->orderBy('created_at', 'desc')->get();
+
         return view('packages.index', compact('packages'));
     }
 
