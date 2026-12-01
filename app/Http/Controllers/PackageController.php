@@ -105,4 +105,14 @@ class PackageController extends Controller
         $result = $writer->write($qrCode);
         return response($result->getString(), 200)->header('Content-Type', 'image/png');
     }
+
+    public function printLabel(Package $package)
+    {
+        $qrCode = new QrCode($package->tracking_number);
+        $svgWriter = new \Endroid\QrCode\Writer\SvgWriter();
+        $svgResult = $svgWriter->write($qrCode);
+        $qrSvg = $svgResult->getString();
+
+        return view('packages.label', compact('package', 'qrSvg'));
+    }
 }

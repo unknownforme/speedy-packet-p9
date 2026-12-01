@@ -95,6 +95,11 @@ class CourierController extends Controller
             'extra_info' => 'nullable|string|max:500',
         ]);
 
+        // Prevent updating a package that has already been delivered
+        if (str_contains($package->current_status, 'Delivered')) {
+            return back()->with('error', 'Dit pakket is al geleverd en kan niet meer worden bijgewerkt.');
+        }
+
         $outcome = $request->outcome;
         $reason = $request->reason;
         $extra_info = $request->extra_info;

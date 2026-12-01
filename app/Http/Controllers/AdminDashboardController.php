@@ -62,7 +62,7 @@ class AdminDashboardController extends Controller
     {
         $request->validate(['role' => 'required|string']);
         session(['impersonated_role' => $request->role]);
-        return back()->with('success', 'Rol gewisseld naar: ' . $request->role);
+        return redirect()->route('packages.index')->with('success', 'Rol gewisseld naar: ' . $request->role);
     }
 
     /**

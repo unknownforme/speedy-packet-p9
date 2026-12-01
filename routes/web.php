@@ -32,6 +32,7 @@ Route::middleware('auth')->group(function () {
     // Package routes
     Route::resource('packages', App\Http\Controllers\PackageController::class)->only(['index', 'create', 'store', 'show']);
     Route::get('packages/qr/{package}/image', [\App\Http\Controllers\PackageController::class, 'showQrCode'])->name('packages.qr.image');
+    Route::get('packages/{package}/label', [\App\Http\Controllers\PackageController::class, 'printLabel'])->name('packages.label');
 
     // Distribution Center routes
     Route::middleware('role:Distributiemedewerker|Admin')->group(function () {
@@ -58,6 +59,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/users', [App\Http\Controllers\AdminDashboardController::class, 'users'])->name('admin.users');
         Route::post('/admin/switch-role', [App\Http\Controllers\AdminDashboardController::class, 'switchRole'])->name('admin.switch_role');
         Route::post('/admin/stop-impersonation', [App\Http\Controllers\AdminDashboardController::class, 'stopImpersonation'])->name('admin.stop_impersonation');
+        Route::get('/admin/companies', [App\Http\Controllers\AdminCompanyController::class, 'index'])->name('admin.companies');
     });
 });
 

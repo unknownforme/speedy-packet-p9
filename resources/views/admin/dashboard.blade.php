@@ -40,8 +40,7 @@
                 <h3 class="text-lg font-bold text-autumn-cream mb-4">Snelbeheer</h3>
                 <div class="flex flex-wrap gap-4">
                     <a href="{{ route('admin.users') }}" class="bg-autumn-orange text-white px-4 py-2 rounded-none hover:bg-autumn-brown transition duration-300">Gebruikers beheren</a>
-                    <a href="#" class="bg-autumn-brown text-white px-4 py-2 rounded-none hover:bg-autumn-orange transition duration-300">Bedrijven beheren</a>
-                    <a href="#" class="bg-autumn-surface border border-autumn-cream/20 text-autumn-cream px-4 py-2 rounded-none hover:bg-autumn-brown transition duration-300">Alle zendingen</a>
+                    <a href="{{ route('packages.index') }}" class="bg-autumn-surface border border-autumn-cream/20 text-autumn-cream px-4 py-2 rounded-none hover:bg-autumn-brown transition duration-300">Alle zendingen</a>
                 </div>
             </div>
         </div>
