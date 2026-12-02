@@ -22,8 +22,8 @@
         }
         .label-container {
             width: 4in;
-            height: 6in;
-            padding: 0.25in;
+            height: 6.5in;
+            padding: 0.2in;
             border: 2px solid black;
             margin: auto;
             display: flex;
@@ -60,8 +60,11 @@
             <div class="text-left">
                 <p class="text-xs font-bold uppercase text-gray-500 mb-1">From (Sender)</p>
                 <p class="text-md font-bold">{{ $sender->name ?? 'Unknown Sender' }}</p>
-                <p class="text-sm">{{ $sender?->email ?? '' }}</p>
-            </div>
+                <p class="text-sm">{{ $package->sender_email ?? '' }}</p>
+                @if($package->company_name)
+                    <p class="text-xs text-gray-600">{{ $package->company_name }}</p>
+                @endif
+            </div >
 
             <!-- TO -->
             <div class="text-left">

@@ -7,12 +7,13 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasRoles;
+    use HasFactory, Notifiable, HasRoles, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -46,6 +47,32 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'two_factor_expires_at' => 'datetime',
         ];
+    }
+
+    public function generateTwoFactorCode(): void
+    {
+        $this->two_factor_code = (string) rand(100000, 999999);
+        $this->two_factor_expires_at = now()->addMinutes(70);
+        $this->save();
+    }
+
+    public function verifyTwoFactorCode(string $code): bool
+    {
+        if ($this->two_factor_code && $this->two_factor_expires_at &&
+            trim($this->two_factor_code) == trim($code) &&
+            $this->two_factor_expires_at->isFuture()) {
+            return true;
+        }
+        return false;
+    }
+
+    public function clearTwoFactorCode(): void
+    {
+        $this->forceFill([
+            'two_factor_code' => null,
+            'two_factor_expires_at' => null,
+        ])->save();
     }
 }

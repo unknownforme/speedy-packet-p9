@@ -16,14 +16,23 @@ class PackageSeeder extends Seeder
     public function run(): void
     {
         $users = User::all();
-        $companies = Company::all();
         $methods = DB::table("shipping_methods")->get();
 
-        if ($users->isEmpty() || $companies->isEmpty() || $methods->isEmpty()) {
+        if ($users->isEmpty() || $methods->isEmpty()) {
             return;
         }
 
         $faker = \Faker\Factory::create();
+
+        // Ensure we have a variety of companies for the test
+        Company::truncate();
+        for ($i = 0; $i < 5; $i++) {
+            Company::create([
+                'name' => $faker->company,
+            ]);
+        }
+        $companies = Company::all();
+
         $provinces = ["Groningen", "Friesland", "Drenthe", "Overijssel", "Flevoland", "Gelderland", "Utrecht", "Noord-Holland", "Zuid-Holland", "Zeeland", "Noord-Brabant", "Limburg"];
 
         for ($i = 0; $i < 15; $i++) {
@@ -46,6 +55,7 @@ class PackageSeeder extends Seeder
             $packageId = DB::table("packages")->insertGetId([
                 "tracking_number" => rand(10000000, 99999999),
                 "company_name" => $company->name,
+                "sender_email" => $sender->email,
                 "receiver_id" => $receiver ? $receiver->id : null,
                 "receiver_email" => $receiverEmail,
                 "receiver_street" => $receiverStreet,

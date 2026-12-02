@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Package;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -45,6 +46,11 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
+
+        // Link any existing packages sent to this email to the newly created user
+        Package::whereNull('receiver_id')
+            ->where('receiver_email', $user->email)
+            ->update(['receiver_id' => $user->id]);
 
         return redirect(route('dashboard', absolute: false));
     }

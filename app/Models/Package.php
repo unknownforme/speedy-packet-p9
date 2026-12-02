@@ -12,6 +12,8 @@ class Package extends Model
     protected $fillable = [
         'tracking_number',
         'company_name',
+        'sender_id',
+        'sender_email',
         'receiver_id',
         'receiver_email',
         'receiver_street',
@@ -20,6 +22,9 @@ class Package extends Model
         'receiver_house_number_suffix',
         'shipping_method_id',
         'weight_grams',
+        'length_cm',
+        'width_cm',
+        'height_cm',
         'shipping_cost_cents',
         'current_status',
         'destination_province',
@@ -41,6 +46,11 @@ class Package extends Model
     public function receiver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'receiver_id');
+    }
+
+    public function sender(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'sender_id');
     }
 
     public function shippingMethod(): BelongsTo
@@ -68,12 +78,12 @@ class Package extends Model
      */
     public function getPackageTypeAttribute(): string
     {
-        if ($this->weight_grams < 500) {
-            return 'Small';
-        } elseif ($this->weight_grams < 2000) {
+        if ($this->weight_grams > 2000 || $this->length_cm > 50 || $this->width_cm > 50 || $this->height_cm > 50) {
+            return 'Large';
+        } elseif ($this->weight_grams > 500 || $this->length_cm > 30 || $this->width_cm > 30 || $this->height_cm > 30) {
             return 'Medium';
         } else {
-            return 'Large';
+            return 'Small';
         }
     }
 

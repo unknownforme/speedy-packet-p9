@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use App\Notifications\TwoFactorCodeNotification;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -28,7 +29,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // Generate 2FA code
+        $user = Auth::user();
+        $user->generateTwoFactorCode();
+        $user->notify(new TwoFactorCodeNotification($user->two_factor_code));
+
+        // Mark the session as pending 2FA
+        session(['auth.two_factor_pending' => true]);
+
+        return redirect()->route('two_factor.show');
     }
 
     /**

@@ -53,6 +53,10 @@
                             <p class="text-lg text-autumn-cream">{{ $package->receiver_email ?? 'N/A' }}</p>
                         </div >
                         <div class="border-b border-autumn-brown/20 pb-2">
+                            <p class="text-sm text-autumn-cream/60">E-mail van verzender</p>
+                            <p class="text-lg text-autumn-cream">{{ $package->sender_email ?? 'N/A' }}</p>
+                        </div >
+                        <div class="border-b border-autumn-brown/20 pb-2">
                             <p class="text-sm text-autumn-cream/60">Adres van ontvanger</p>
                             <p class="text-lg text-autumn-cream">
                                 {{ $package->receiver_street ?? '' }} {{ $package->receiver_house_number ?? '' }}{{ $package->receiver_house_number_suffix ? ' ' . $package->receiver_house_number_suffix : '' }}
@@ -164,8 +168,8 @@
             <div class="flex-grow space-y-6">
                 <div class="text-left">
                     <p class="text-xs font-bold uppercase text-gray-500 mb-1">From (Sender)</p>
-                    <p class="text-md font-bold">{{ $package->company_name ?? ($package->sender->name ?? 'Unknown Sender') }}</p>
-                    <p class="text-sm">{{ $package->sender->email ?? '' }}</p>
+                    <p class="text-md font-bold">{{ $package->company_name ?? 'Unknown Sender' }}</p>
+                    <p class="text-sm">{{ $package->sender_email ?? '' }}</p>
                 </div >
                 <div class="text-left">
                     <p class="text-xs font-bold uppercase text-gray-500 mb-1">To (Recipient)</p>
@@ -200,7 +204,7 @@
         }
         .label-container {
             width: 4in;
-            height: 6in;
+            height: 6.3in;
             margin: 0 auto;
         }
     }

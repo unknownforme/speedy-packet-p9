@@ -109,21 +109,21 @@ class CourierController extends Controller
         $note = '';
 
         if ($outcome === 'delivered_house') {
-            $newStatus = 'Delivered (at house)';
-            $historyStatus = 'Delivered (at house)';
-            $note = 'Delivered directly to the recipient.';
+            $newStatus = 'Geleverd (aan huis)';
+            $historyStatus = 'Geleverd (aan huis)';
+            $note = 'Direct aan de ontvanger geleverd.';
         } elseif ($outcome === 'delivered_neighbour') {
-            $newStatus = 'Delivered (to neighbour)';
-            $historyStatus = 'Delivered (to neighbour)';
-            $note = 'Delivered to a neighbour. Info: ' . ($extra_info ?? 'N/A');
+            $newStatus = 'Geleverd (bij de buren)';
+            $historyStatus = 'Geleverd (bij de buren)';
+            $note = 'Bij de buren afgeleverd. Info: ' . ($extra_info ?? 'N/A');
         } elseif ($outcome === 'delivered_service_point') {
-            $newStatus = 'Delivered (at service point)';
-            $historyStatus = 'Delivered (at service point)';
-            $note = 'Delivered to service point: ' . ($extra_info ?? 'N/A');
+            $newStatus = 'Geleverd (bij afhaalpunt)';
+            $historyStatus = 'Geleverd (bij afhaalpunt)';
+            $note = 'Bij afhaalpunt afgeleverd: ' . ($extra_info ?? 'N/A');
         } elseif ($outcome === 'not_delivered') {
-            $newStatus = 'In distributiecentrum';
-            $historyStatus = 'Not Delivered';
-            $note = $reason ?? 'Reason not provided.';
+            $newStatus = 'Niet geleverd';
+            $historyStatus = 'Niet geleverd';
+            $note = $reason ?? 'Reden niet opgegeven.';
         }
 
         if (!$newStatus) {

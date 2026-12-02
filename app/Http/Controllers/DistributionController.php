@@ -30,7 +30,7 @@ class DistributionController extends Controller
         }
 
         // Show packages that are currently in the DC workflow
-        $packages = Package::whereIn('current_status', ['Registered', 'At Distribution Center', 'Sorting', 'In distributiecentrum'])            ->orderBy('created_at', 'desc')            ->get();
+        $packages = Package::whereIn('current_status', ['Bestelling geplaatst', 'In distributiecentrum', 'Sorteren'])            ->orderBy('created_at', 'desc')            ->get();
 
         return view('distribution.index', compact('packages'));
     }

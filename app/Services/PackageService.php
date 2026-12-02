@@ -46,12 +46,17 @@ class PackageService
                 'receiver_house_number_suffix' => $data['receiver_house_number_suffix'] ?? null,
                 'shipping_method_id' => $method->id,
                 'weight_grams' => $data['weight_grams'],
+                'length_cm' => $data['length_cm'] ?? 0,
+                'width_cm' => $data['width_cm'] ?? 0,
+                'height_cm' => $data['height_cm'] ?? 0,
                 'shipping_cost_cents' => $method->price_cents,
                 'current_status' => 'Bestelling geplaatst',
                 'destination_province' => $data['destination_province'],
                 'destination_street' => $data['receiver_street'] ?? null,
                 'house_number' => $data['receiver_house_number'] ?? null,
                 'house_number_suffix' => $data['receiver_house_number_suffix'] ?? null,
+                'sender_email' => $data['sender_email'] ?? null,
+                'sender_id' => $data['sender_id'] ?? null,
             ]);
 
             // Create the first history entry

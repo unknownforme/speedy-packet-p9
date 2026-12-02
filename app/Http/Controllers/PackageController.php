@@ -63,6 +63,9 @@ class PackageController extends Controller
             'company_name' => 'required|string|max:255',
             'shipping_method_id' => 'required|exists:shipping_methods,id',
             'weight_grams' => 'required|integer|min:1',
+            'length_cm' => 'required|integer|min:1',
+            'width_cm' => 'required|integer|min:1',
+            'height_cm' => 'required|integer|min:1',
             'destination_province' => 'required|string',
             'receiver_email' => 'required|email',
             'receiver_street' => 'required|string',
@@ -71,6 +74,7 @@ class PackageController extends Controller
         ]);
 
         $validated['sender_id'] = Auth::id();
+        $validated['sender_email'] = Auth::user()->email;
         $package = $this->packageService->createPackage($validated);
         
         Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
