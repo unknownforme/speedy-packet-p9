@@ -79,7 +79,7 @@ class PackageController extends Controller
         
         Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
 
-        return redirect()->route('packages.show', $package->id)->with('success', 'Package registered successfully! You can now print the QR code.');
+        return redirect()->route('packages.show', $package->id)->with('success', 'Pakket succesvol aangemaakt! Je kunt nu de QR-code printen.');
     }
 
     public function show(Package $package)

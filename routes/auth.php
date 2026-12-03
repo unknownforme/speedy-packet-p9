@@ -62,5 +62,6 @@ Route::middleware('auth')->group(function () {
     Route::middleware('two_factor')->group(function () {
         Route::get('two-factor', [TwoFactorController::class, 'show'])->name('two_factor.show');
         Route::post('two-factor', [TwoFactorController::class, 'verify'])->name('two_factor.verify');
+        Route::post('two-factor/resend', [TwoFactorController::class, 'resend'])->name('two_factor.resend');
     });
 });

@@ -36,23 +36,19 @@ class TwoFactorController extends Controller
         $storedCode = trim($user->two_factor_code ?? '');
         $expiresAt = $user->two_factor_expires_at;
         
-        // Diagnostic checks
+        // Diagnostic checks (Internal)
         $isExpired = $expiresAt && $expiresAt->isPast();
         
         if (empty($storedCode)) {
-            return back()->withErrors(['code' => 'Debug: Er staat geen code in de database voor deze gebruiker.']);
+            return back()->withErrors(['code' => 'Er is een fout opgetreden bij de verificatie. Probeer het opnieuw.']);
         }
 
         if ($storedCode !== $inputCode) {
-            return back()->withErrors([
-                'code' => "Debug: Mismatch. Ingevoerde code: [$inputCode] vs Opgeslagen code: [$storedCode]"
-            ]);
+            return back()->withErrors(['code' => 'De ingevoerde code is ongeldig.']);
         }
 
         if ($isExpired) {
-            return back()->withErrors([
-                'code' => "Debug: Code is verlopen. Expire: " . ($expiresAt ? $expiresAt->toDateTimeString() : 'NULL') . " | Nu: " . now()->toDateTimeString()
-            ]);
+            return back()->withErrors(['code' => 'De code is verlopen. Verzoek een nieuwe code.']);
         }
 
         // If everything is correct
@@ -61,6 +57,24 @@ class TwoFactorController extends Controller
         session()->save();
 
         return redirect()->intended(route('dashboard'));
+    }
+
+    /**
+     * Resend the 2FA code to the user's email.
+     */
+    public function resend(Request $request): RedirectResponse
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            return back()->withErrors(['code' => 'Systeemfout: Gebruiker is niet ingelogd.']);
+        }
+
+        // Generate a new code and notify the user
+        $user->generateTwoFactorCode();
+        $user->notify(new \App\Notifications\TwoFactorCodeNotification());
+
+        return back()->with('status', 'Een nieuwe verificatiecode is naar uw e-mail verzonden.');
     }
 
     /**

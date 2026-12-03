@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-autumn-surface overflow-hidden shadow-lg border border-autumn-brown/20 p-6">
                 @if(session("success"))
-                    <div class="bg-autumn-orange/20 border border-autumn-orange text-autumn-cream px-4 py-3 rounded-none mb-6">
+                    <div id="success_message" class="print-hide bg-autumn-orange/20 border border-autumn-orange text-autumn-cream px-4 py-3  rounded-none mb-6">
                         {{ session("success") }}
                     </div >
                 @endif
@@ -84,10 +84,10 @@
                         </div >
                         
                         <div class="mt-6 flex gap-2">
-                            <button onclick="printQrCode()" class="px-4 py-2 bg-autumn-orange text-white text-sm font-bold rounded-none hover:bg-autumn-brown transition">
+                            {{-- <button onclick="printQrCode()" class="px-4 py-2 bg-autumn-orange text-white text-sm font-bold rounded-none hover:bg-autumn-brown transition">
                                 Print QR Code
-                            </button>
-                            <button onclick="printLabel()" class="px-4 py-2 bg-autumn-surface border border-autumn-cream text-autumn-cream text-sm font-bold rounded-none hover:bg-autumn-brown transition">
+                            </button> --}}
+                            <button onclick="printLabel()" class="px-4 py-2 bg-autumn-orange text-white text-sm font-bold rounded-none hover:bg-autumn-brown transition">
                                 Print Label
                             </button>
                         </div >
@@ -106,13 +106,16 @@
                                 <time class="block mb-2 text-sm font-normal text-autumn-cream/60">
                                     {{ $history->created_at->format('d M, Y H:i') }}
                                 </time>
+                                @if($history->notes)
+                                    <p class="text-sm text-autumn-cream/70 mt-1 italic">{{ $history->notes }}</p>
+                                @endif
                             </div >
                         @endforeach
                     </div >
                 </div >
 
-                <div id="return-section" class="mt-12 print-hide">
-                    @if(Auth::check() && (Auth::user()->id === $package->receiver_id || Auth::user()->hasRole('Admin')) && $package->current_status === 'Geleverd')
+                                <div id="return-section" class="mt-12 print-hide">
+                    @if(Auth::check() && (Auth::id() == $package->receiver_id || Auth::user()->hasRole('Admin')) && str_contains($package->current_status, 'Geleverd'))
                         <div class="bg-autumn-surface border border-autumn-orange/30 p-6 rounded-none">
                             <h2 class="text-xl font-bold text-autumn-cream mb-4">Retour Aanvragen</h2>
                             <form action="{{ route('packages.return.store', $package) }}" method="POST" class="space-y-4">
@@ -126,15 +129,34 @@
                                 </button>
                             </form>
                         </div >
-                    @elseif($package->current_status === 'Geleverd')
+                    @elseif(str_contains($package->current_status, 'Retour aangevraagd'))
+                        <div class="bg-autumn-surface border border-autumn-orange/30 p-6 rounded-none">
+                            <h2 class="text-xl font-bold text-autumn-cream mb-4">Uw Retourverzoek</h2>
+                            <p class="text-autumn-cream mb-6">Uw verzoek is in behandeling. U kunt hieronder het retourlabel downloaden om op het pakket te plakken.</p>
+                            <a href="{{ route('packages.return.receipt', $package) }}" class="inline-block bg-autumn-orange text-white py-3 px-6 rounded-none font-bold hover:bg-autumn-brown transition shadow-md">
+                                Download Retour Label (PDF)
+                            </a>
+                        </div >
+                    @elseif(str_contains($package->current_status, 'Geleverd'))
                         <div class="bg-autumn-surface border border-autumn-brown/30 p-4 rounded-none text-center">
                             <p class="text-sm text-autumn-cream/60 italic">Retourverzoek is niet mogelijk voor dit pakket (mogelijk buiten de 30 dagen termijn).</p>
                         </div >
                     @endif
                 </div >
-            </div >
-        </div >
-    </div >
+
+                <!-- Debug Info -->
+                {{-- @if(Auth::check() && Auth::id() != $package->receiver_id)
+                <div class="mt-12 p-4 bg-red-900/20 border border-red-500 text-red-400 text-xs rounded-none">
+                    <strong class="text-sm">Debug Info (Mismatch detected):</strong><br>
+                    Logged in ID: {{ Auth::id() }}<br>
+                    Package Receiver ID: {{ $package->receiver_id }}<br>
+                    Match? {{ Auth::id() == $package->receiver_id ? 'YES' : 'NO' }}
+                </div>
+                @endif --}}
+
+            </div>
+        </div>
+    </div>
 
     <!-- PRINT TEMPLATES (Hidden by default) -->
     <div id="print-area-qr" class="hidden">
@@ -153,7 +175,6 @@
             </div >
         </div >
     </div >
-
     <div id="print-area-label" class="hidden">
         <div class="label-container bg-white shadow-xl">
             <div class="text-center border-b-2 border-black pb-2">
@@ -186,7 +207,7 @@
             </div >
         </div >
     </div >
-</div >
+</x-app-layout>
 
 <style>
     @media print {
@@ -202,10 +223,13 @@
             display: block !important;
             visibility: visible !important;
         }
+        .print-hide {
+            display: none !important;
+        }
         .label-container {
             width: 4in;
             height: 6.3in;
-            margin: 0 auto;
+            margin: auto;
         }
     }
 </style>
@@ -220,7 +244,8 @@ function printSection(id, replacePlaceholder = null) {
         'status-history-section', 
         'return-section', 
         'print-area-qr', 
-        'print-area-label'
+        'print-area-label',
+        'success_message'
     ];
     const states = {};
     const target = document.getElementById(id);
@@ -245,9 +270,6 @@ function printSection(id, replacePlaceholder = null) {
 
     // 3. Handle placeholder replacement
     if (replacePlaceholder) {
-        // We look for the placeholder in the raw text content of the target
-        // Since we can't easily replace in Blade, we use a trick: 
-        // we replace the text content of the element that contains the placeholder.
         const placeholder = '[[ $package->tracking_number ]]';
         const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null, false);
         let node;
@@ -279,4 +301,3 @@ function printLabel() {
     printSection('print-area-label');
 }
 </script>
-</x-app-layout>

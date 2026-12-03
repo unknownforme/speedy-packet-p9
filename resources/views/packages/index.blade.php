@@ -38,7 +38,7 @@
                 </form>
             </div>
 
-            <div class="bg-autumn-surface overflow-hidden shadow-md border border-autumn-brown/20">
+            <div class="bg-autumn-surface overflow-x-auto shadow-md border border-autumn-brown/20">
                 <table class="min-w-full divide-y divide-autumn-brown/20">
                     <thead class="bg-autumn-surface">
                         <tr class="border-b border-autumn-brown/20">

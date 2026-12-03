@@ -14,6 +14,10 @@ class PackageReturn extends Model
         'status',
     ];
 
+    protected $casts = [
+        'requested_at' => 'datetime',
+    ];
+
     /**
      * Get the package associated with the return.
      *

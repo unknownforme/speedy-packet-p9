@@ -22,9 +22,9 @@
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-autumn-surface shadow-md overflow-hidden sm:rounded-none border border-autumn-brown/20">
                 {{ $slot }}
-            </div>
+            </div >
         </div>
     </body>
 </html>

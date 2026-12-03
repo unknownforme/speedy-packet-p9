@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('returns', function (Blueprint $table) {
+        Schema::create('package_returns', function (Blueprint $table) {
             $table->id();
             $table->foreignId('package_id')->constrained('packages')->onDelete('cascade');
             $table->timestamp('requested_at');
@@ -20,6 +20,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('returns');
+        Schema::dropIfExists('package_returns');
     }
 };

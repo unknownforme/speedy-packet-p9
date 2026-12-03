@@ -31,17 +31,23 @@
                     <button type="submit" class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-base font-bold rounded-none bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors duration-200 shadow-lg">
                         VERIFIEER CODE
                     </button>
-                </div>
-
-                <div class="text-center">
-                    <p class="text-sm text-gray-600">
-                        Code niet ontvangen? 
-                        <a href="{{ route('password.request') }}" class="font-medium text-orange-600 hover:text-orange-500 underline">
-                            Reset wachtwoord
-                        </a>
-                    </p>
-                </div>
+                </div >
             </form>
-        </div>
-    </div>
+
+            <div class="text-center">
+                @if (session('status'))
+                    <div class="mb-4 font-medium text-green-600 text-sm">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('two_factor.resend') }}">
+                    @csrf
+                    <button type="submit" class="text-sm font-bold text-orange-600 hover:text-orange-500 underline transition-colors duration-200">
+                        Stuur een nieuwe code
+                    </button>
+                </form>
+            </div>
+        </div >
+    </div >
 </x-app-layout>

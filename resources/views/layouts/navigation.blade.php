@@ -131,7 +131,7 @@
                 </x-responsive-nav-link>
             @endif
 
-            @if(Auth::user()->hasRole('Admin') || Auth::user()->hasRole('can_be_admin'))
+            {{-- @if(Auth::user()->hasRole('Admin') || Auth::user()->hasRole('can_be_admin'))
                 <div class="relative" x-data="{ open: false }" @click="open = !open" @click.outside="open = false">
                     <button class="inline-flex items-center px-3 py-2 border border-autumn-orange text-sm font-medium text-autumn-orange hover:text-white hover:bg-autumn-orange transition duration-150 rounded-none">
                         🎭 Rol: {{ session('impersonated_role') ?? 'Admin' }}
@@ -152,7 +152,7 @@
                         </div>
                     </div>
                 </div>
-            @endif
+            @endif --}}
         </div>
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-autumn-brown/20">

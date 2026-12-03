@@ -50,6 +50,10 @@ class DistributionController extends Controller
             return response()->json(['error' => 'Pakket niet gevonden.'], 404);
         }
 
+        if ($package->current_status === 'In distributiecentrum') {
+            return response()->json(['error' => 'Pakket is al in het distributiecentrum.'], 400);
+        }
+
         // Automatic update to "In distributiecentrum"
         $newStatus = 'In distributiecentrum';
         

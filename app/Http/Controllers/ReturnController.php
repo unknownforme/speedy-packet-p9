@@ -19,8 +19,8 @@ class ReturnController extends Controller
             'reason' => 'required|string|max:500',
         ]);
 
-        // 1. Check if status is 'Geleverd'
-        if ($package->current_status !== 'Geleverd') {
+        // 1. Check if status contains 'Geleverd'
+        if (!str_contains($package->current_status, 'Geleverd')) {
             return back()->withErrors(['error' => 'Dit pakket kan niet worden geretourneerd (status is niet Geleverd).']);
         }
 

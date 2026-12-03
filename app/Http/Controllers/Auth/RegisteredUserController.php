@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use App\Notifications\TwoFactorCodeNotification;
 
 class RegisteredUserController extends Controller
 {
@@ -52,6 +53,11 @@ class RegisteredUserController extends Controller
             ->where('receiver_email', $user->email)
             ->update(['receiver_id' => $user->id]);
 
-        return redirect(route('dashboard', absolute: false));
+        // Start 2FA flow
+        $user->generateTwoFactorCode();
+        session(['auth.two_factor_pending' => true]);
+        $user->notify(new TwoFactorCodeNotification($user->two_factor_code));
+
+        return redirect()->route('two_factor.show');
     }
 }
