@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Package;
 use App\Models\User;
 use App\Models\ShippingMethod;
+use Illuminate\Support\Facades\DB;
 use App\Services\PackageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -75,6 +76,11 @@ class PackageController extends Controller
 
         $validated['sender_id'] = Auth::id();
         $validated['sender_email'] = Auth::user()->email;
+        $user = DB::table('users')->where('email', $validated['receiver_email'])->first();
+
+        if ($user) {
+            $validated['receiver_id'] = $user->id;
+        }
         $package = $this->packageService->createPackage($validated);
         
         Notification::route('mail', $package->receiver_email)->notify(new PackageStatusUpdated($package));
@@ -84,8 +90,8 @@ class PackageController extends Controller
 
     public function show(Package $package)
     {
-        if (Auth::user()->id !== $package->receiver_id && Auth::user()->company_id !== $package->company_id) {
-            if (!Auth::user()->hasRole('Admin')) {
+        if (Auth::user()->id !== $package->receiver_id && Auth::user()->id !== $package->sender_id) {
+            if (!Auth::user()->hasRole('Admin') && !Auth::user()->hasRole('Koerier') && !Auth::user()->hasRole('Distributiemedewerker')) {
                 abort(403);
             }
         }

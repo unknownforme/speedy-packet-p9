@@ -12,9 +12,11 @@ class ShippingMethodSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('shipping_methods')->updateOrInsert(['name' => 'Envelop'], ['price_cents' => 285, 'is_trackable' => true]);
-        DB::table('shipping_methods')->updateOrInsert(['name' => 'Brievenbuspakket'], ['price_cents' => 375, 'is_trackable' => false]);
-        DB::table('shipping_methods')->updateOrInsert(['name' => 'Standaard'], ['price_cents' => 395, 'is_trackable' => true]);
-        DB::table('shipping_methods')->updateOrInsert(['name' => 'Spoed'], ['price_cents' => 525, 'is_trackable' => true]);
+        DB::table('shipping_methods')->updateOrInsert(['name' => 'klein pakket'], ['price_cents' => 495, 'is_trackable' => true]);
+        DB::table('shipping_methods')->updateOrInsert(['name' => 'gemiddeld pakket'], ['price_cents' => 895, 'is_trackable' => true]);
+        DB::table('shipping_methods')->updateOrInsert(['name' => 'groot pakket'], ['price_cents' => 1495, 'is_trackable' => true]);
+        DB::table('shipping_methods')->updateOrInsert(['name' => 'klein spoed'], ['price_cents' => 795, 'is_trackable' => true]);
+        DB::table('shipping_methods')->updateOrInsert(['name' => 'gemiddeld spoed'], ['price_cents' => 1095, 'is_trackable' => true]);
+        DB::table('shipping_methods')->updateOrInsert(['name' => 'groot spoed'], ['price_cents' => 1995, 'is_trackable' => true]);
     }
 }
