@@ -16,6 +16,9 @@
         <h1>Speedy Packet</h1>
         <p>Retourbewijs</p>
     </div>
+    <div class="section" style="text-align: center;">
+        <img src="{{ $qrCodeBase64 }}" alt="QR Code" style="width: 150px; height: 150px;">
+    </div>
 
     <div class="section">
         <div class="section-title">Pakket Informatie</div>

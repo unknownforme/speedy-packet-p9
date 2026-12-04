@@ -7,6 +7,8 @@ use App\Models\PackageReturn;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\SvgWriter;
 
 class ReturnController extends Controller
 {
@@ -62,8 +64,18 @@ class ReturnController extends Controller
             return back()->withErrors(['error' => 'Geen retourverzoek gevonden voor dit pakket.']);
         }
 
+        // Generate QR code using the constructor for Endroid v6
+        $qrCode = new QrCode(
+            data: $package->qr_code_url,
+            size: 150,
+            margin: 1
+        );
+        $writer = new SvgWriter();
+        $result = $writer->write($qrCode);
+        $qrCodeBase64 = $result->getDataUri();
+
         // Load a view for the PDF
-        $pdf = Pdf::loadView('returns.receipt', compact('package', 'return'));
+        $pdf = Pdf::loadView('returns.receipt', compact('package', 'return', 'qrCodeBase64'));
 
         return $pdf->download('retour_bewijs_' . $package->tracking_number . '.pdf');
     }
